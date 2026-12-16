@@ -8,7 +8,7 @@ decisión: cambia el estado, mueve lo hecho y borra lo que ya no sea cierto.
 
 ## Estado actual
 
-Todo lo de esta sección está en la copia de trabajo de `main`, **sin commit**.
+Todo lo de esta sección está en la rama `feat/rust-brain-and-phone-apps`, pull request mananpa4/freefall#1.
 
 | Plataforma | Código | Compilado aquí | Probado aquí |
 |---|---|---|---|
@@ -36,7 +36,7 @@ Resultados del 2026-12-16 en Windows 11: Rust: clippy sin avisos y 254 pruebas s
 
 ## En curso
 
-Nada a medias. Falta que el usuario decida el commit y la instalación del SDK de Android.
+Pull request mananpa4/freefall#1: revisar lo que saquen los jobs `android` e `ios` en su primera compilación.
 
 ## Pendiente
 
@@ -82,7 +82,7 @@ Nada a medias. Falta que el usuario decida el commit y la instalación del SDK d
 
 ## Próximos pasos recomendados
 
-1. Rama, commit y pull request en el fork, para que CI compile Android e iOS por primera vez.
+1. Revisar la CI del pull request: compila Android e iOS por primera vez.
 2. Arreglar lo que saquen esos dos jobs y probar en un teléfono.
 3. Voz a texto en el cerebro Rust: lo que más lo separa del de Python.
 4. "Muestra números / clic 2": ya hay tabla de controles y la necesitan todas las plataformas.
