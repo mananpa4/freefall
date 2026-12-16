@@ -76,10 +76,10 @@ mod tests {
 
     #[test]
     fn hosts() {
-        let u = split("HTTPS://user:pw@Example.com:8443/v1?x=1").unwrap();
+        let u = split("HTTPS://user:pw@Host:8443/v1?x=1").unwrap();
         assert_eq!(
             (u.scheme.as_str(), u.host.as_str(), u.port),
-            ("https", "example.com", Some(8443))
+            ("https", "host", Some(8443))
         );
         assert!(u.credentials && u.has_path);
         assert_eq!(split("http://[::1]:80").unwrap().host, "::1");

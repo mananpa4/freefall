@@ -61,14 +61,15 @@ public final class MainActivity extends Activity {
         modes = new RadioGroup(this);
         for (int i = 0; i < MODES.length; i++) {
             RadioButton b = new RadioButton(this);
-            b.setId(i + 1);
+            b.setId(View.generateViewId());
             b.setText(MODE_NAMES[i]);
             b.setChecked(MODES[i].equals(settings.mode()));
             modes.addView(b);
         }
         modes.setOnCheckedChangeListener((group, id) -> {
-            if (id > 0) {
-                pickMode(MODES[id - 1]);
+            View picked = group.findViewById(id);
+            if (picked != null) {
+                pickMode(MODES[group.indexOfChild(picked)]);
             }
         });
         page.addView(modes);
@@ -124,10 +125,14 @@ public final class MainActivity extends Activity {
         }
         new AlertDialog.Builder(this)
                 .setMessage(R.string.drive_about)
-                .setNegativeButton(R.string.no, (d, w) -> modes.check(1))
-                .setOnCancelListener(d -> modes.check(1))
+                .setNegativeButton(R.string.no, (d, w) -> checkDryRun())
+                .setOnCancelListener(d -> checkDryRun())
                 .setPositiveButton(R.string.yes, (d, w) -> setMode(mode))
                 .show();
+    }
+
+    private void checkDryRun() {
+        modes.check(modes.getChildAt(0).getId());
     }
 
     private void setMode(String mode) {

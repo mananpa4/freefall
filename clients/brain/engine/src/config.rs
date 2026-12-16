@@ -419,7 +419,7 @@ mod tests {
             ("https://api.x.com/v1", true),
             ("http://127.0.0.1:1234/v1", true),
             ("http://api.x.com", false),
-            ("https://user:pw@api.x.com", false),
+            ("https://user:pw@example.com", false),
             ("ftp://x", false),
             ("nonsense", false),
         ] {
