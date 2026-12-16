@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by clients/scripts/gen_mobile_strings.py. -->
+<resources>
+    <string name="service_about">يرى Freefall شاشتك وأسماء عناصر التحكم فيها فقط أثناء عمله على طلب منك. يُرسل ذلك إلى نموذج الذكاء الاصطناعي الذي حددته. في وضع القيادة ينقر ويكتب نيابة عنك أيضًا. أوقفه بزر إيقاف أو بالضغط مرتين على خفض الصوت.</string>
+    <string name="drive_about">وضع القيادة ينقر ويكتب على هذا الهاتف نيابة عنك. يسألك قبل الخطوات الخطرة مثل الإرسال أو الحذف أو الدفع، لكنه قد يخطئ. هل تريد تشغيله؟</string>
+    <string name="turn_on">تشغيل Freefall</string>
+    <string name="request_hint">ماذا تريد أن يفعل؟</string>
+    <string name="start">ابدأ</string>
+    <string name="speak">تحدث</string>
+    <string name="mode">الوضع</string>
+    <string name="mode_dry_run">تجربة: يخطط ولا ينفذ شيئًا</string>
+    <string name="mode_guide">إرشاد: يشرح ويشير</string>
+    <string name="mode_drive">قيادة: ينقر ويكتب نيابة عنك</string>
+    <string name="model">نموذج الذكاء الاصطناعي ومفتاح API الخاص بك</string>
+    <string name="model_hint">المزوّد:النموذج</string>
+    <string name="key_hint">مفتاح API (يُحفظ مشفرًا على هذا الهاتف)</string>
+    <string name="save">حفظ</string>
+    <string name="saved">تم الحفظ</string>
+    <string name="need_model">حدد النموذج ومفتاح API أولًا</string>
+    <string name="no_speech">لا يوجد تعرّف على الكلام في هذا الهاتف</string>
+    <string name="privacy">يذهب طلبك ولقطات الشاشة وأسماء العناصر إلى النموذج الذي حددته فقط.</string>
+    <string name="working">جارٍ العمل…</string>
+    <string name="stop">إيقاف</string>
+    <string name="ask">هل تسمح بهذه الخطوة؟</string>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
+</resources>

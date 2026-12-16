@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by clients/scripts/gen_mobile_strings.py. -->
+<resources>
+    <string name="service_about">Freefall आपकी स्क्रीन और उस पर मौजूद बटनों के नाम केवल तब देखता है जब वह आपके किसी अनुरोध पर काम कर रहा हो। यह जानकारी आपके चुने हुए AI मॉडल को भेजी जाती है। ड्राइव मोड में यह आपके लिए टैप और टाइप भी करता है। रोकने के लिए रोकें दबाएँ या आवाज़ कम करने का बटन दो बार दबाएँ।</string>
+    <string name="drive_about">ड्राइव मोड इस फ़ोन पर आपके लिए टैप और टाइप करता है। भेजने, मिटाने या भुगतान जैसे जोखिम वाले कदमों से पहले यह पूछता है, पर इससे गलती हो सकती है। चालू करें?</string>
+    <string name="turn_on">Freefall चालू करें</string>
+    <string name="request_hint">इसे क्या करना है?</string>
+    <string name="start">शुरू करें</string>
+    <string name="speak">बोलें</string>
+    <string name="mode">मोड</string>
+    <string name="mode_dry_run">अभ्यास: योजना बनाता है, कुछ करता नहीं</string>
+    <string name="mode_guide">गाइड: समझाता और दिखाता है</string>
+    <string name="mode_drive">ड्राइव: आपके लिए टैप और टाइप करता है</string>
+    <string name="model">AI मॉडल और आपकी API कुंजी</string>
+    <string name="model_hint">प्रदाता:मॉडल</string>
+    <string name="key_hint">API कुंजी (इसी फ़ोन पर एन्क्रिप्ट रहती है)</string>
+    <string name="save">सहेजें</string>
+    <string name="saved">सहेजा गया</string>
+    <string name="need_model">पहले मॉडल और उसकी API कुंजी सेट करें</string>
+    <string name="no_speech">इस फ़ोन में वाक् पहचान नहीं है</string>
+    <string name="privacy">आपका अनुरोध, स्क्रीनशॉट और बटनों के नाम केवल आपके चुने मॉडल को जाते हैं, किसी और को नहीं।</string>
+    <string name="working">काम चल रहा है…</string>
+    <string name="stop">रोकें</string>
+    <string name="ask">यह कदम करने दें?</string>
+    <string name="yes">हाँ</string>
+    <string name="no">नहीं</string>
+</resources>

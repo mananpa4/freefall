@@ -1,6 +1,9 @@
-# Freefall repository layout and the Windows and Linux clients
+# Freefall repository layout and the Rust parts
 
-Freefall has one brain and one client per OS. The brain (Python) plans. Each
+Freefall has one client per OS and a brain, which plans. The brain exists
+twice: in Python (the reference, with voice, routines and MCP; every installer
+ships it) and in Rust (`brain/engine`: no Python needed, and the only one that
+fits inside a phone app). Each
 client captures the screen, reads accessibility, and acts. They speak one
 protocol, written down in `protocol/` and checked against every
 implementation by tests.
@@ -17,9 +20,16 @@ clients/
   brain/pycompat/          Rust brain: how Python's str and re read text (generated tables, pattern translator)
   brain/gate/              Rust brain, phase 1: the safety gate's deny and key-combination rules
   brain/lines/             Rust brain, phase 2a: the command line grammar, key names and draw lines
+  brain/engine/            Rust brain: planner, models, sessions, the freefall-brain binary
+  mobile/                  Rust: the brain inside a phone app (JSON over JNI and C)
+  android/                 Android app (Java, AccessibilityService) around mobile/
+  ios/                     iOS app (SwiftUI, Guide on a screenshot) around mobile/
   windows/                 Rust: Windows backends and the freefall-windows binary
   linux/                   Rust: Linux backends and the freefall-linux binary
   scripts/fake_brain.py    the real brain with the scripted fake model, for client tests
+  scripts/gen_brain_data.py      writes the Rust brain's words and prompts from the Python ones
+  scripts/engine_fixture.py      writes the Rust brain's parity fixture from the Python brain
+  scripts/gen_mobile_strings.py  the phone apps' texts in ten languages
   Cargo.toml, Cargo.lock   Rust workspace, every dependency pinned
 protocol/
   freefall-protocol.v1.json   the protocol as JSON Schema (2020-12)
@@ -39,6 +49,9 @@ The brain and the macOS client will later move to `brain/` and
 | macOS client | `make app` | `make test-macos` |
 | Windows client | `make build-clients` | `make test-windows`; `make check-windows` type-checks the real backends from any OS |
 | Linux client | `make build-clients`, `make appimage-linux` (Linux) | `make test-linux`, `make check-linux` (type-check for Linux from any OS), `make e2e-linux` (Linux: Xvfb, at-spi2-core, GTK) |
+| Rust brain | `make brain-rust` (runs it) | `make test-engine` |
+| Android app | `make android` (Android SDK and NDK, Gradle) | `make test-mobile` |
+| iOS app | `make ios` (macOS, Xcode 16 or newer) | `make test-mobile` |
 | All Rust clients | | `make test-clients` (adds end-to-end runs against the real brain with the fake model) |
 | Protocol | | `make test-protocol` (the spec against the brain, the Swift client and the Rust clients) |
 | Everything | | `make test-all` |
@@ -66,7 +79,35 @@ cargo run --manifest-path clients/Cargo.toml -p freefall-windows -- --fake --tex
 - All client logic is tested with fakes on any OS. Each OS ships one binary.
 - A client that posts input benefits from memory safety.
 
-The brain stays Python and ships inside each installer.
+## The Rust brain
+
+`freefall-brain serve` speaks the same protocol on the same port, so every
+client works with it. Safety and parsing are checked against Python with
+fixtures (`test-gate-parity`, `test-lines-parity`, `brain/engine/tests/parity.rs`),
+and the same end-to-end client tests run against both brains.
+
+Only in Python: voice (speech to text, Live), routines, the MCP server, the
+parallel pointer lane, and the ChatGPT sign-in. The Rust brain answers
+those requests with an error, never with silence.
+
+Only in Rust: pressing a uniquely named control without a model
+("click Save"), a new request replaces the running one, `freefall-brain
+doctor`, a confirmation before typing a payment card number, and the phone
+prompt.
+
+Change a prompt, word list or gate rule in Python first, then run
+`clients/scripts/gen_brain_data.py` and `clients/scripts/engine_fixture.py`.
+
+## Phones
+
+The app shows things and does what an `act` says; `mobile/` decides. The
+messages are listed at the top of `mobile/src/lib.rs`.
+
+- Android: an AccessibilityService takes screenshots (Android 11 or newer),
+  lists controls and acts, only while a task runs. Volume down twice stops.
+  It never reads password fields, and never acts on Freefall's own screens.
+- iOS: no app may see or control another one. The app takes a screenshot the
+  user picks, answers and draws on it (Guide mode).
 
 ## Rules every client keeps
 

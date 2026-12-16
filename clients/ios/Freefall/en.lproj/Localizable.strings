@@ -1,0 +1,12 @@
+/* Written by clients/scripts/gen_mobile_strings.py. */
+"request_hint" = "What should it do?";
+"start" = "Start";
+"model" = "AI model and your API key";
+"model_hint" = "vendor:model";
+"key_hint" = "API key (kept encrypted on this phone)";
+"save" = "Save";
+"need_model" = "Set a model and its API key first";
+"working" = "Working…";
+"stop" = "Stop";
+"pick" = "Choose a screenshot";
+"ios_about" = "iOS lets no app control another one. Choose a screenshot, ask, and Freefall shows you where to tap.";

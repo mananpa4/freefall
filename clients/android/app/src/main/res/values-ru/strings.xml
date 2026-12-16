@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by clients/scripts/gen_mobile_strings.py. -->
+<resources>
+    <string name="service_about">Freefall видит экран и названия элементов на нём, только пока выполняет ваш запрос. Эти данные уходят выбранной вами модели ИИ. В режиме «Управление» он также нажимает и печатает за вас. Чтобы остановить, нажмите «Стоп» или дважды кнопку уменьшения громкости.</string>
+    <string name="drive_about">Режим «Управление» нажимает и печатает на этом телефоне за вас. Перед рискованными шагами, такими как отправка, удаление или оплата, он спрашивает, но может ошибаться. Включить?</string>
+    <string name="turn_on">Включить Freefall</string>
+    <string name="request_hint">Что нужно сделать?</string>
+    <string name="start">Начать</string>
+    <string name="speak">Говорить</string>
+    <string name="mode">Режим</string>
+    <string name="mode_dry_run">Проба: планирует, ничего не делает</string>
+    <string name="mode_guide">Подсказки: объясняет и показывает</string>
+    <string name="mode_drive">Управление: нажимает и печатает за вас</string>
+    <string name="model">Модель ИИ и ваш ключ API</string>
+    <string name="model_hint">поставщик:модель</string>
+    <string name="key_hint">Ключ API (хранится зашифрованным на телефоне)</string>
+    <string name="save">Сохранить</string>
+    <string name="saved">Сохранено</string>
+    <string name="need_model">Сначала укажите модель и её ключ API</string>
+    <string name="no_speech">На телефоне нет распознавания речи</string>
+    <string name="privacy">Запрос, снимки экрана и названия элементов уходят только выбранной модели.</string>
+    <string name="working">Работаю…</string>
+    <string name="stop">Стоп</string>
+    <string name="ask">Разрешить этот шаг?</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+</resources>

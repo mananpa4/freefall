@@ -32,6 +32,7 @@ import math
 import re
 from dataclasses import dataclass
 
+from . import phrases
 from .act.keys import parse_combo
 from .platforms import resolve_platform
 from .commands import MAX_TYPE_CHARS, quote
@@ -203,6 +204,10 @@ def match(
     """
     if not isinstance(text, str) or "\n" in text.strip() or len(text) > MAX_TYPE_CHARS + 16:
         return None
+    # The same command said in another language ("desplázate hacia abajo").
+    # A quoted word is text to act on, so quotes keep the phrase as written.
+    if not any(q in text for q in '"“”‘«»') and (said := phrases.canonical(text)):
+        text = said
     # Do this before stripping sentence punctuation: a final dot or ! may
     # belong to the address. Keep multi-part requests on the planner path.
     request = _POLITE.sub("", text.strip())

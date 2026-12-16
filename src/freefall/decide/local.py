@@ -40,7 +40,10 @@ BACKS_OUT = re.compile(
     r"^(cancel|no|not now|don['’]?t\b.*|keep\b.*|close|back|dismiss|never mind|"
     r"cancelar|cerrar|no|annuler|fermer|non|abbrechen|schließen|nein|fechar|não|"
     r"отмена|отменить|закрыть|нет|إلغاء|الغاء|إغلاق|اغلاق|لا|रद्द करें|रद्द|बंद करें|नहीं|"
-    r"取消|关闭|關閉|否|キャンセル|閉じる|いいえ|취소|닫기|아니요|아니오)$",
+    r"取消|关闭|關閉|否|キャンセル|閉じる|いいえ|취소|닫기|아니요|아니오|"
+    r"annulla|chiudi|iptal|kapat|hayır|vazgeç|batal|tutup|tidak|hủy|huỷ|đóng|không|anuluj|zamknij|nie|"
+    r"annuleren|annuleer|sluiten|nee|বাতিল|বন্ধ করুন|না|منسوخ|منسوخ کریں|بند کریں|نہیں|"
+    r"لغو|انصراف|بستن|خیر)$",
     re.I,
 )
 MILD = re.compile(r"\b(save|download|install|accept|allow|share|invite|reply|forward|close|quit)\b", re.I)
@@ -51,9 +54,11 @@ IMPERATIVE = re.compile(
 )
 
 
-# The same two lists in the languages the docs cover (es, fr, de, pt, ru with
-# word boundaries; ar, hi, zh, ja, ko as plain substrings, since their words
-# are not split by \b). More risk words only ever ask for more confirmations.
+# The same two lists in the languages the docs cover (es, fr, de, pt, ru, it,
+# tr, id, vi, pl, nl with word boundaries; ar, hi, zh, ja, ko, bn, ur, fa as
+# plain substrings, since their words are not split by \b). More risk words
+# only ever ask for more confirmations. The plain lists are matched against
+# NFKC text, so they are written in that form (tests/test_languages.py).
 _RISKY_WORDS = (
     "envía|enviar|envia|manda|mandar|borra|borrar|elimina|eliminar|compra|comprar|paga|pagar|publica|publicar|"
     "transfiere|transferir|suprimir|pago|contraseña|iniciar sesión|darse de baja|darme de baja|"
@@ -75,7 +80,23 @@ _RISKY_WORDS = (
     "отправь|отправить|удали|удалить|купи|купить|оплати|оплатить|опубликуй|опубликовать|переведи|перевести|"
     "отправка|удаление|стереть|оплата|пароль|войти|вход|отписаться|заказать|оформить заказ|"
     "отправки|отправляю|отправлять|отправляет|отправьте|удаления|удаляю|удалять|удаляет|удалите|оплаты|"
-    "оплачиваю|оплатите|покупка|покупки|купите|пароли|пароля|паролем|войдите|отпишитесь|отписка"  # ru
+    "оплачиваю|оплатите|покупка|покупки|купите|пароли|пароля|паролем|войдите|отпишитесь|отписка|"  # ru
+    "invia|inviare|invio|spedisci|elimina|eliminare|eliminazione|cancella|cancellare|rimuovi|rimuovere|"
+    "acquista|acquistare|acquisto|paga|pagare|pagamento|pubblica|pubblicare|trasferisci|bonifico|"
+    "accedi|accesso|disiscriviti|annulla (?:l'|il )?abbonamento|ordina ora|effettua l'ordine|"  # it
+    "gönder|göndermek|gönderiyorum|sil|silme|silmek|kaldır|satın al|satın alma|öde|ödeme|ödeme yap|"
+    "yayınla|paylaşımı yayınla|havale|para gönder|şifre|parola|giriş yap|oturum aç|abonelikten çık|"
+    "sipariş ver|siparişi tamamla|"  # tr
+    "kirim|kirimkan|mengirim|hapus|menghapus|penghapusan|beli|membeli|pembelian|bayar|membayar|pembayaran|"
+    "terbitkan|posting|kata sandi|masuk|berhenti berlangganan|pesan sekarang|buat pesanan|"  # id
+    "gửi|gởi|xóa|xoá|mua|mua ngay|thanh toán|chuyển khoản|chuyển tiền|đăng bài|xuất bản|mật khẩu|đăng nhập|"
+    "hủy đăng ký|huỷ đăng ký|đặt hàng|"  # vi
+    "wyślij|wysłać|wysyłanie|usuń|usunąć|usuwanie|skasuj|kup|kupić|kup teraz|zakup|zapłać|zapłacić|płatność|"
+    "opublikuj|opublikować|przelej|przelew|hasło|zaloguj|zaloguj się|logowanie|wypisz się|"
+    "anuluj subskrypcję|zamów|złóż zamówienie|"  # pl
+    "verstuur|versturen|verzend|verzenden|verwijder|verwijderen|wissen|koop|kopen|aankoop|betaal|betalen|"
+    "betaling|publiceer|publiceren|overmaken|overschrijving|wachtwoord|inloggen|aanmelden|uitschrijven|"
+    "abonnement opzeggen|bestelling plaatsen"  # nl
 )
 RISKY_I18N = re.compile(rf"\b({_RISKY_WORDS})\b", re.I)
 RISKY_I18N_PLAIN = re.compile(
@@ -89,14 +110,26 @@ RISKY_I18N_PLAIN = re.compile(
     "送信|送って|削除|購入|支払|投稿|送金|提出|ログイン|サインイン|パスワード|配信停止|購読解除|登録解除|"
     "注文する|注文を確定|注文確定|消去|"  # ja
     "보내|전송|삭제|구매|결제|게시|송금|제출|로그인|비밀번호|암호(?!화)|구독 취소|구독취소|수신 거부|수신거부|"
-    "주문하|주문 확정|지우기|제거|탈퇴|보냈|보낼|삭제하|구입|송신"  # ko
+    "주문하|주문 확정|지우기|제거|탈퇴|보냈|보낼|삭제하|구입|송신|"  # ko
+    "পাঠা|প্রেরণ|মুছ|ডিলিট|কিনুন|কিনে|কেনাকাটা|ক্রয় কর|পেমেন্ট|পরিশোধ|পাসওয়ার্ড|লগ ইন|লগইন|সাইন ইন|"
+    "প্রকাশ কর|পোস্ট কর|জমা দিন|জমা দাও|আনসাবস্ক্রাইব|অর্ডার কর|সরিয়ে|"  # bn
+    "بھیج|مٹا|ڈیلیٹ|خرید|ادائیگی|ادا کر|پاس ورڈ|پاسورڈ|لاگ ان|سائن ان|شائع کر|پوسٹ کر|جمع کر|رقم منتقل|"
+    "ان سبسکرائب|آرڈر کر|"  # ur
+    "بفرست|فرستادن|پاک کن|پاک کردن|بخر|پرداخت|رمز عبور|گذرواژه|کلمه عبور|وارد شوید|ورود به|منتشر|انتشار|"
+    "انتقال وجه|لغو اشتراک|سفارش"  # fa
 )
 _IMPERATIVE_WORDS = (
     "abre|abrir|busca|buscar|haz clic|pulsa|escribe|muestra|cierra|encuentra|por favor|"  # es
     "ouvre|ouvrir|cherche|écris|montre|va sur|ferme|trouve|s'il te plaît|s'il vous plaît|"  # fr
     "öffne|öffnen|suche|klick|klicke|tippe|schreib|schreibe|zeig|zeige|geh zu|schließe|finde|bitte|"  # de
     "abra|pesquise|busque|digite|escreva|mostre|vá para|feche|encontre|"  # pt
-    "открой|найди|нажми|напиши|введи|покажи|перейди|закрой|пожалуйста"  # ru
+    "открой|найди|нажми|напиши|введи|покажи|перейди|закрой|пожалуйста|"  # ru
+    "apri|cerca|clicca|premi|scrivi|mostra|chiudi|trova|per favore|"  # it
+    "aç|ara|tıkla|yaz|göster|kapat|bul|lütfen|"  # tr
+    "buka|cari|klik|ketik|tulis|tampilkan|tutup|tolong|"  # id
+    "mở|tìm|nhấp|bấm|gõ|viết|hiển thị|đóng|làm ơn|"  # vi
+    "otwórz|znajdź|wyszukaj|kliknij|naciśnij|wpisz|napisz|pokaż|zamknij|proszę|"  # pl
+    "zoek|klik|druk|typ|schrijf|toon|sluit|vind|alsjeblieft|alstublieft"  # nl
 )
 IMPERATIVE_I18N = re.compile(rf"\b({_IMPERATIVE_WORDS})\b", re.I)
 IMPERATIVE_I18N_PLAIN = re.compile(
@@ -104,7 +137,10 @@ IMPERATIVE_I18N_PLAIN = re.compile(
     "खोलो|खोलें|खोजो|खोजें|क्लिक|लिखो|लिखें|दिखाओ|दिखाएं|कृपया|"  # hi
     "打开|搜索|查找|点击|输入|显示|关闭|"  # zh
     "開いて|検索|探して|クリック|入力|表示|閉じて|ください|"  # ja
-    "열어|검색|찾아|클릭|입력|보여|닫아|주세요"  # ko
+    "열어|검색|찾아|클릭|입력|보여|닫아|주세요|"  # ko
+    "খোলো|খুলুন|খুঁজ|ক্লিক|লেখো|লিখুন|দেখাও|দেখান|অনুগ্রহ|"  # bn
+    "کھولو|کھولیں|تلاش|کلک|لکھو|لکھیں|دکھاؤ|دکھائیں|براہ کرم|"  # ur
+    "باز کن|جستجو|کلیک|بنویس|نشان بده|ببند|لطفا"  # fa
 )
 
 

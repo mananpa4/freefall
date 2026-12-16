@@ -19,6 +19,11 @@ help:
 	@echo "make test        Python tests and Swift tests"
 	@echo "make test-all    brain, macOS, Windows and Linux clients, protocol (clients/MONOREPO.md)"
 	@echo "make check-windows  type-check the real Windows backends from any OS (rustup target add x86_64-pc-windows-msvc)"
+	@echo "make brain-rust  run the Rust brain instead of the Python one (clients/brain/engine)"
+	@echo "make test-engine Rust brain: its tests, its data against Python, and the client against it"
+	@echo "make test-mobile the phone library with a pretend app, and the apps' texts"
+	@echo "make android     debug APK (Android SDK and NDK, Gradle)"
+	@echo "make ios         iOS app for the simulator (macOS with Xcode)"
 	@echo "make check-linux type-check the Linux client for x86_64 Linux from any OS (rustup target)"
 	@echo "make ci          the merge gate: lint, schema, tests with coverage, Rust, Swift, security (what CI runs)"
 	@echo "make fmt         format Python (ruff) and Rust (cargo fmt), and apply safe lint fixes"
@@ -74,7 +79,7 @@ clean:
 # .venv for tests only.
 CLIENTS := clients/Cargo.toml
 
-.PHONY: venv test-all test-brain test-protocol test-gate-parity test-lines-parity test-clients test-windows check-windows test-linux test-macos build-clients check-linux e2e-linux appimage-linux
+.PHONY: venv test-all test-brain test-protocol test-gate-parity test-lines-parity test-clients test-windows check-windows test-linux test-macos build-clients check-linux e2e-linux appimage-linux brain-rust test-engine test-mobile android ios
 
 # The Windows backends type-check from any OS: `rustup target add
 # x86_64-pc-windows-msvc` for the pinned toolchain first (no linker needed).
@@ -119,17 +124,43 @@ test-lines-parity: venv
 	$(PY) -m pytest -p no:cacheprovider tests/test_lines_parity_fixture.py
 	cargo test --locked --manifest-path $(CLIENTS) -p freefall-pycompat -p freefall-lines
 
+# The Rust brain (clients/brain/engine): the words and prompts it took from
+# Python are current, its own tests, then the real client against it.
+brain-rust:
+	cargo run --locked --release --manifest-path $(CLIENTS) -p freefall-brain -- serve
+
+test-engine: venv
+	$(PY) -m pytest -p no:cacheprovider tests/test_brain_data_fixture.py
+	cargo test --locked --manifest-path $(CLIENTS) -p freefall-brain
+	cargo build --locked --manifest-path $(CLIENTS) -p freefall-brain
+	FREEFALL_BRAIN=$(abspath $(or $(CARGO_TARGET_DIR),clients/target))/debug/freefall-brain \
+		cargo test --locked --manifest-path $(CLIENTS) -p freefall-client-core --test brain_e2e
+
+test-mobile: venv
+	$(PY) clients/scripts/gen_mobile_strings.py --check
+	cargo test --locked --manifest-path $(CLIENTS) -p freefall-mobile
+
+android:
+	bash clients/android/build-native.sh
+	cd clients/android && gradle --no-daemon lintDebug assembleDebug
+
+ios:
+	xcodebuild -project clients/ios/Freefall.xcodeproj -target Freefall -configuration Debug \
+		-sdk iphonesimulator CODE_SIGNING_ALLOWED=NO build
+
 test-clients: venv
 	FREEFALL_PYTHON=$(abspath $(PY)) cargo test --locked --manifest-path $(CLIENTS)
 
 test-windows:
 	cargo test --locked --manifest-path $(CLIENTS) -p freefall-windows
 
+# freefall-brain is left out: its TLS library has C code, and compiling that
+# for Windows needs Windows. freefall-mobile still checks it without TLS.
 # The toolchain's own cargo and rustc, so a Homebrew Rust earlier on PATH is not used.
 check-windows:
 	RUSTFLAGS="-D warnings" RUSTC="$$(rustup which --toolchain $(RUST_TOOLCHAIN) rustc)" \
 		"$$(rustup which --toolchain $(RUST_TOOLCHAIN) cargo)" check --locked --manifest-path $(CLIENTS) \
-		--workspace --all-targets --target $(WINDOWS_TARGET)
+		--workspace --exclude freefall-brain --all-targets --target $(WINDOWS_TARGET)
 
 test-linux:
 	cargo test --locked --manifest-path $(CLIENTS) -p freefall-linux
@@ -231,8 +262,10 @@ ci-rust: venv
 	$(CARGO) clippy --locked --manifest-path $(CLIENTS) --workspace --all-targets -- -D warnings
 	@if ! rustup target list --toolchain $(RUST_TOOLCHAIN) --installed | grep -qx $(WINDOWS_TARGET); then \
 		echo "missing: rustup target add $(WINDOWS_TARGET) --toolchain $(RUST_TOOLCHAIN)"; exit 1; fi
-	$(CARGO) clippy --locked --manifest-path $(CLIENTS) --workspace --all-targets --target $(WINDOWS_TARGET) -- -D warnings
+	$(CARGO) clippy --locked --manifest-path $(CLIENTS) --workspace --exclude freefall-brain --all-targets --target $(WINDOWS_TARGET) -- -D warnings
 	FREEFALL_PYTHON=$(abspath $(PY)) $(CARGO) test --locked --manifest-path $(CLIENTS)
+	FREEFALL_BRAIN=$(abspath $(or $(CARGO_TARGET_DIR),clients/target))/debug/freefall-brain \
+		$(CARGO) test --locked --manifest-path $(CLIENTS) -p freefall-client-core --test brain_e2e
 
 # A bare @State attribute fails to build with the macOS 27 SDK under Command
 # Line Tools (it is a macro there whose plugin ships only with Xcode, #386).

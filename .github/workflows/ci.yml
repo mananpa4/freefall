@@ -1,7 +1,7 @@
 # The merge gate. Every pull request and every push to main runs the same
 # checks as `make ci` (CONTRIBUTING.md), one job per part, so each job name is
 # a short, stable required check: lint, schema, python-*, rust-*, linux-e2e,
-# swift, install, gitleaks, audit, workflows, leak-scan, dependency-review.
+# swift, android, ios, install, gitleaks, audit, workflows, leak-scan, dependency-review.
 # Read-only token, no secrets, no pull_request_target, actions pinned by commit.
 name: CI
 
@@ -119,6 +119,8 @@ jobs:
           export FREEFALL_PYTHON
           rustup run "$RUST_TOOLCHAIN" cargo clippy --locked --manifest-path clients/Cargo.toml --workspace --all-targets -- -D warnings
           rustup run "$RUST_TOOLCHAIN" cargo test --locked --manifest-path clients/Cargo.toml
+          FREEFALL_BRAIN="$PWD/clients/target/debug/freefall-brain.exe" \
+            rustup run "$RUST_TOOLCHAIN" cargo test --locked --manifest-path clients/Cargo.toml -p freefall-client-core --test brain_e2e
       - name: Windows end to end on the runner's desktop (fixture app, UI Automation, capture, hooks)
         if: runner.os == 'Windows'
         env:
@@ -185,6 +187,37 @@ jobs:
           swift --version
       - name: swift build and swift test
         run: make ci-swift
+
+  # The runner's own Android SDK, NDK and Gradle. The APK is never uploaded.
+  android:
+    name: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain (pinned)
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --no-self-update
+          rustup target add aarch64-linux-android x86_64-linux-android --toolchain "$RUST_TOOLCHAIN"
+      - name: Rust library, lint and debug APK
+        run: JAVA_HOME="$JAVA_HOME_17_X64" make android
+
+  ios:
+    name: ios
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain (pinned)
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --no-self-update
+          rustup target add aarch64-apple-ios-sim --toolchain "$RUST_TOOLCHAIN"
+      - name: App for the simulator
+        run: make ios
 
   # A clean Mac, the way a user starts: one command, then the doctor. CI only:
   # it writes the app's settings, so `make ci` never runs it on a dev machine.

@@ -7,6 +7,8 @@ __pycache__/
 *.log
 runs/
 .scratch/
+# Other projects kept here to compare; never part of this one.
+/REPOS/
 .tools/
 clients/windows/packaging/out/
 .DS_Store
