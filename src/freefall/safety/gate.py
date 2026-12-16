@@ -476,7 +476,10 @@ _SENSITIVE_LATIN = (
     # (tr kart, id kartu, vi thẻ), German bank code (BLZ), security
     # questions (maiden name, answer, respuesta, Antwort, réponse)
     "clave|sifre|şifre|sandi|losenord|lösenord|salasana|heslo|jelsz|mat khau|mật khẩu|"
-    "kart|kartu|thẻ|blz|maiden|answer|respuesta|antwort|reponse|réponse"
+    "kart|kartu|thẻ|blz|maiden|answer|respuesta|antwort|reponse|réponse|"
+    # it, tr, id, vi: user, code, address, phone, account, bank, verification
+    "codice|utenza|kullanıcı|kullanici|kod|hesap|numara|e-posta|eposta|doğrulama|dogrulama|güvenlik|"
+    "pengguna|kode|alamat|telepon|nomor|surel|người dùng|mã|tài khoản|điện thoại|địa chỉ|số|ngân hàng|xác minh"
 )
 _SENSITIVE_OTHER = (
     # ru
@@ -496,7 +499,11 @@ _SENSITIVE_OTHER = (
     "名義|秘密|復元|リカバリ|シード|フレーズ|"
     # ko
     "카드|코드|비밀번호|암호|사용자|아이디|계좌|이메일|메일|전화|휴대|주소|번호|인증|확인|보안|유효|만료|"
-    "소유자|명의|복구|시드|문구|비밀"
+    "소유자|명의|복구|시드|문구|비밀|"
+    # ur
+    "پاس ورڈ|پاسورڈ|کارڈ|کوڈ|صارف|اکاؤنٹ|کھاتہ|ای میل|فون|پتہ|نمبر|تصدیق|خفیہ|بینک|"
+    # fa
+    "گذرواژه|رمز|کاربر|ایمیل|کارت|شماره|آدرس|نشانی|تلفن|همراه|کد|تایید|تأیید|بانک|امنیت"
 )
 SENSITIVE_FIELD = re.compile(rf"{_SENSITIVE_LATIN}|{_SENSITIVE_OTHER}|\b(pin|key|keys|id|ids|dob|otp)\b")
 # Scripts of the languages the word lists cover. A name in any other script

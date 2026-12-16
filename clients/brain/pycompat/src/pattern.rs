@@ -101,7 +101,8 @@ pub fn translate(src: &str, flags: Flags) -> String {
                     'd' => out.push_str(&digit()),
                     'A' => out.push_str("\\A"),
                     'Z' => out.push_str("\\z"),
-                    'D' | 'W' | 'S' | 'B' | 'g' | 'N' => {
+                    'S' => out.push_str(&format!("(?-i:[^{SPACE}])")),
+                    'D' | 'W' | 'B' | 'g' | 'N' => {
                         panic!("pattern.rs does not translate \\{n} yet")
                     }
                     d if d.is_ascii_digit() => panic!("backreference \\{d}: rewrite it without one"),
@@ -130,6 +131,14 @@ pub fn translate(src: &str, flags: Flags) -> String {
                         out.push(chars[i + 1]);
                         i += 2;
                     }
+                    // (?P<name>...): a plain numbered group; names are not read.
+                    (Some('P'), Some('<')) => {
+                        out.truncate(out.len() - 1);
+                        while chars.get(i).is_some_and(|&c| c != '>') {
+                            i += 1;
+                        }
+                        i += 1;
+                    }
                     other => panic!("pattern.rs does not translate the group (?{other:?}"),
                 }
             }
@@ -137,7 +146,7 @@ pub fn translate(src: &str, flags: Flags) -> String {
                 out.push_str("(?=\\n?\\z)");
                 i += 1;
             }
-            'i' | 'I' if flags.ignore_case => {
+            'i' | 'I' | '\u{130}' | '\u{131}' if flags.ignore_case => {
                 out.push_str(FOLD_I);
                 i += 1;
             }
@@ -239,11 +248,18 @@ mod tests {
         assert_eq!(t, r"(?im)[^;\&|]");
         assert!(translate("if", f).contains(FOLD_I));
         assert!(translate("[a-z]", f).contains('\u{131}'));
+        // Python folds the Turkish i letters together; the crate does not.
+        for letter in ["i", "I", "\u{130}", "\u{131}"] {
+            assert!(translate(letter, f).contains(FOLD_I), "{letter}");
+        }
         let v = Flags {
             verbose: true,
             ..Flags::default()
         };
         assert_eq!(translate("a b # c\n d", v), "abd");
+        assert_eq!(translate("(?P<word>a)|b", Flags::default()), "(a)|b");
+        let not_space = fancy_regex::Regex::new(&translate(r"^\S$", Flags::default())).unwrap();
+        assert!(not_space.is_match("x").unwrap() && !not_space.is_match("\x1c").unwrap());
     }
 
     /// Code-keeper's #206 finding: the extra letters Python's `[a-z]` folds

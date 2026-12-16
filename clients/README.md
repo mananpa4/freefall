@@ -1,6 +1,7 @@
-# Freefall clients for Windows and Linux
+# Freefall clients for Windows, Linux, Android and iOS
 
-Rust workspace: `core` (shared, OS-neutral), `windows`, `linux`. The macOS
+Rust workspace: `core` (shared, OS-neutral), `windows`, `linux`, the Rust brain
+(`brain/`) and the phone library (`mobile`, used by `android/` and `ios/`). The macOS
 client is the Swift package in `app/` (moving to `clients/macos/`). Layout,
 technology choice and first tasks: `MONOREPO.md`.
 
@@ -12,6 +13,8 @@ make test-linux         # Linux crate only
 make check-linux        # type-check the Linux backends for x86_64 Linux from any OS (rustup target)
 make e2e-linux          # Linux only: real backends against Xvfb, at-spi2-core and GTK windows
 make appimage-linux     # Linux x86_64 only: AppImage with the bundled brain (never published)
+make test-engine        # the Rust brain, and the real client against it
+make test-mobile        # the phone library with a pretend app
 make build-clients      # release binaries
 ```
 
@@ -23,7 +26,8 @@ accessibility, input, process identity) have fakes (`core/src/fakes.rs`) that
 never capture the real screen or touch the real pointer or keyboard. The
 end-to-end tests start the brain with the scripted fake model
 (`scripts/fake_brain.py`, loopback only, no key) when `FREEFALL_PYTHON` points
-at a Python with the brain installed; `make test-clients` sets it.
+at a Python with the brain installed; `make test-clients` sets it. `FREEFALL_BRAIN` runs them against the Rust
+brain's binary instead.
 
 Try a client against a local brain, with the fakes:
 

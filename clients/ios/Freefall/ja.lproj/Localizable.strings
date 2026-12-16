@@ -1,0 +1,12 @@
+/* Written by clients/scripts/gen_mobile_strings.py. */
+"request_hint" = "何をしますか？";
+"start" = "開始";
+"model" = "AI モデルと API キー";
+"model_hint" = "提供元:モデル";
+"key_hint" = "API キー（この端末に暗号化して保存）";
+"save" = "保存";
+"need_model" = "先にモデルと API キーを設定してください";
+"working" = "作業中…";
+"stop" = "停止";
+"pick" = "スクリーンショットを選ぶ";
+"ios_about" = "iOS ではアプリが他のアプリを操作できません。スクリーンショットを選んで質問すると、タップする場所を示します。";

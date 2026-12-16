@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by clients/scripts/gen_mobile_strings.py. -->
+<resources>
+    <string name="service_about">Freefall 只在处理你的请求时查看屏幕和控件名称，并发送给你设置的 AI 模型。在“驾驶”模式下，它还会替你点击和输入。点“停止”或连按两次音量减键即可停止。</string>
+    <string name="drive_about">“驾驶”模式会替你在这部手机上点击和输入。发送、删除或付款等有风险的步骤会先询问你，但它可能出错。要开启吗？</string>
+    <string name="turn_on">开启 Freefall</string>
+    <string name="request_hint">要它做什么？</string>
+    <string name="start">开始</string>
+    <string name="speak">说话</string>
+    <string name="mode">模式</string>
+    <string name="mode_dry_run">演练：只规划，不操作</string>
+    <string name="mode_guide">向导：讲解并指出位置</string>
+    <string name="mode_drive">驾驶：替你点击和输入</string>
+    <string name="model">AI 模型和你的 API 密钥</string>
+    <string name="model_hint">供应商:模型</string>
+    <string name="key_hint">API 密钥（加密保存在本机）</string>
+    <string name="save">保存</string>
+    <string name="saved">已保存</string>
+    <string name="need_model">请先设置模型及其 API 密钥</string>
+    <string name="no_speech">这部手机没有语音识别</string>
+    <string name="privacy">你的请求、截图和控件名称只会发送给你设置的模型。</string>
+    <string name="working">正在处理…</string>
+    <string name="stop">停止</string>
+    <string name="ask">允许这一步吗？</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+</resources>

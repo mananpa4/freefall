@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by clients/scripts/gen_mobile_strings.py. -->
+<resources>
+    <string name="service_about">Freefall が画面と操作部品の名前を見るのは、あなたの依頼に取り組んでいる間だけです。その内容は設定した AI モデルに送られます。操作モードでは、代わりにタップや入力も行います。「停止」または音量を下げるボタンの 2 回押しで止まります。</string>
+    <string name="drive_about">操作モードは、このスマートフォンで代わりにタップや入力を行います。送信、削除、支払いなど危険な手順の前には確認しますが、間違えることもあります。オンにしますか？</string>
+    <string name="turn_on">Freefall をオンにする</string>
+    <string name="request_hint">何をしますか？</string>
+    <string name="start">開始</string>
+    <string name="speak">話す</string>
+    <string name="mode">モード</string>
+    <string name="mode_dry_run">試行：計画だけで何もしない</string>
+    <string name="mode_guide">ガイド：説明して場所を示す</string>
+    <string name="mode_drive">操作：代わりにタップや入力をする</string>
+    <string name="model">AI モデルと API キー</string>
+    <string name="model_hint">提供元:モデル</string>
+    <string name="key_hint">API キー（この端末に暗号化して保存）</string>
+    <string name="save">保存</string>
+    <string name="saved">保存しました</string>
+    <string name="need_model">先にモデルと API キーを設定してください</string>
+    <string name="no_speech">この端末には音声認識がありません</string>
+    <string name="privacy">依頼、スクリーンショット、部品の名前は、設定したモデルにだけ送られます。</string>
+    <string name="working">作業中…</string>
+    <string name="stop">停止</string>
+    <string name="ask">この手順を許可しますか？</string>
+    <string name="yes">はい</string>
+    <string name="no">いいえ</string>
+</resources>

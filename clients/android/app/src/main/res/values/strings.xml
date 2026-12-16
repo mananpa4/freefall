@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by clients/scripts/gen_mobile_strings.py. -->
+<resources>
+    <string name="service_about">Freefall sees your screen and the names of the controls on it only while it works on a request of yours. That goes to the AI model you set. In Drive mode it also taps and types for you. Stop it with Stop, or with volume down twice.</string>
+    <string name="drive_about">Drive mode taps and types on this phone for you. It asks before risky steps such as sending, deleting or paying, but it can make mistakes. Turn it on?</string>
+    <string name="turn_on">Turn on Freefall</string>
+    <string name="request_hint">What should it do?</string>
+    <string name="start">Start</string>
+    <string name="speak">Speak</string>
+    <string name="mode">Mode</string>
+    <string name="mode_dry_run">Dry run: plans, does nothing</string>
+    <string name="mode_guide">Guide: explains and points</string>
+    <string name="mode_drive">Drive: taps and types for you</string>
+    <string name="model">AI model and your API key</string>
+    <string name="model_hint">vendor:model</string>
+    <string name="key_hint">API key (kept encrypted on this phone)</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="need_model">Set a model and its API key first</string>
+    <string name="no_speech">This phone has no speech recognition</string>
+    <string name="privacy">Your request, screenshots and control names go to the model you set, and to nobody else.</string>
+    <string name="working">Working…</string>
+    <string name="stop">Stop</string>
+    <string name="ask">Allow this step?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+</resources>

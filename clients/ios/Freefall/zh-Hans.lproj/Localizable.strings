@@ -1,0 +1,12 @@
+/* Written by clients/scripts/gen_mobile_strings.py. */
+"request_hint" = "要它做什么？";
+"start" = "开始";
+"model" = "AI 模型和你的 API 密钥";
+"model_hint" = "供应商:模型";
+"key_hint" = "API 密钥（加密保存在本机）";
+"save" = "保存";
+"need_model" = "请先设置模型及其 API 密钥";
+"working" = "正在处理…";
+"stop" = "停止";
+"pick" = "选择截图";
+"ios_about" = "iOS 不允许应用控制其他应用。选择一张截图并提问，Freefall 会告诉你点哪里。";

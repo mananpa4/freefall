@@ -1,0 +1,12 @@
+/* Written by clients/scripts/gen_mobile_strings.py. */
+"request_hint" = "Was soll es tun?";
+"start" = "Start";
+"model" = "KI-Modell und dein API-Schlüssel";
+"model_hint" = "anbieter:modell";
+"key_hint" = "API-Schlüssel (verschlüsselt auf diesem Telefon)";
+"save" = "Speichern";
+"need_model" = "Stelle zuerst ein Modell und seinen API-Schlüssel ein";
+"working" = "Arbeitet…";
+"stop" = "Stopp";
+"pick" = "Screenshot wählen";
+"ios_about" = "iOS lässt keine App eine andere steuern. Wähle einen Screenshot, frage, und Freefall zeigt, wo du tippen musst.";

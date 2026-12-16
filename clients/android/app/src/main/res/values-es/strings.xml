@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by clients/scripts/gen_mobile_strings.py. -->
+<resources>
+    <string name="service_about">Freefall ve tu pantalla y los nombres de sus controles solo mientras trabaja en algo que le pediste. Eso se envía al modelo de IA que configures. En el modo Conducir también toca y escribe por ti. Detenlo con Detener o pulsando dos veces bajar volumen.</string>
+    <string name="drive_about">El modo Conducir toca y escribe en este teléfono por ti. Pregunta antes de pasos arriesgados, como enviar, borrar o pagar, pero puede equivocarse. ¿Activarlo?</string>
+    <string name="turn_on">Activar Freefall</string>
+    <string name="request_hint">¿Qué quieres que haga?</string>
+    <string name="start">Empezar</string>
+    <string name="speak">Hablar</string>
+    <string name="mode">Modo</string>
+    <string name="mode_dry_run">Simulación: planea, no hace nada</string>
+    <string name="mode_guide">Guía: explica y señala</string>
+    <string name="mode_drive">Conducir: toca y escribe por ti</string>
+    <string name="model">Modelo de IA y tu clave de API</string>
+    <string name="model_hint">proveedor:modelo</string>
+    <string name="key_hint">Clave de API (guardada cifrada en este teléfono)</string>
+    <string name="save">Guardar</string>
+    <string name="saved">Guardado</string>
+    <string name="need_model">Primero configura un modelo y su clave de API</string>
+    <string name="no_speech">Este teléfono no tiene reconocimiento de voz</string>
+    <string name="privacy">Tu petición, las capturas y los nombres de los controles van al modelo que configures y a nadie más.</string>
+    <string name="working">Trabajando…</string>
+    <string name="stop">Detener</string>
+    <string name="ask">¿Permitir este paso?</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+</resources>

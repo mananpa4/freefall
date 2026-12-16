@@ -85,6 +85,9 @@ crate per OS); every test runs on any OS with fake backends:
 change it first, then the brain and the clients (`make test-protocol`). Layout,
 technology choice and the first tasks per OS: `clients/MONOREPO.md`.
 
+The Rust brain follows the Python one: change prompts, word lists and gate
+rules in Python, then regenerate (`SKILLS.md`, `make test-engine`).
+
 ## Style
 
 Python 3.11+, type hints, small modules, plain docstrings that say why. Run `make ci` before sending a change.

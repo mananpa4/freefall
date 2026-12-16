@@ -1,0 +1,12 @@
+/* Written by clients/scripts/gen_mobile_strings.py. */
+"request_hint" = "¿Qué quieres que haga?";
+"start" = "Empezar";
+"model" = "Modelo de IA y tu clave de API";
+"model_hint" = "proveedor:modelo";
+"key_hint" = "Clave de API (guardada cifrada en este teléfono)";
+"save" = "Guardar";
+"need_model" = "Primero configura un modelo y su clave de API";
+"working" = "Trabajando…";
+"stop" = "Detener";
+"pick" = "Elegir una captura";
+"ios_about" = "iOS no deja que una app controle otra. Elige una captura, pregunta y Freefall te muestra dónde tocar.";

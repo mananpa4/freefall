@@ -1,0 +1,22 @@
+[package]
+name = "freefall-mobile"
+description = "The Freefall brain inside a phone app: a JSON bridge for Android (JNI) and iOS (C)"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.89"
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "freefall_mobile"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+# Without its HTTPS stack: the app's own networking sends the requests.
+freefall-brain.workspace = true
+freefall-lines.workspace = true
+freefall-protocol.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni.workspace = true

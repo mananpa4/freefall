@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by clients/scripts/gen_mobile_strings.py. -->
+<resources>
+    <string name="service_about">Freefall sieht deinen Bildschirm und die Namen der Bedienelemente nur, während es an deiner Anfrage arbeitet. Das geht an das KI-Modell, das du eingestellt hast. Im Modus Steuern tippt und schreibt es auch für dich. Mit Stopp oder zweimal Leiser hältst du es an.</string>
+    <string name="drive_about">Der Modus Steuern tippt und schreibt auf diesem Telefon für dich. Vor riskanten Schritten wie Senden, Löschen oder Bezahlen fragt er, kann sich aber irren. Einschalten?</string>
+    <string name="turn_on">Freefall einschalten</string>
+    <string name="request_hint">Was soll es tun?</string>
+    <string name="start">Start</string>
+    <string name="speak">Sprechen</string>
+    <string name="mode">Modus</string>
+    <string name="mode_dry_run">Probelauf: plant, tut nichts</string>
+    <string name="mode_guide">Anleitung: erklärt und zeigt</string>
+    <string name="mode_drive">Steuern: tippt und schreibt für dich</string>
+    <string name="model">KI-Modell und dein API-Schlüssel</string>
+    <string name="model_hint">anbieter:modell</string>
+    <string name="key_hint">API-Schlüssel (verschlüsselt auf diesem Telefon)</string>
+    <string name="save">Speichern</string>
+    <string name="saved">Gespeichert</string>
+    <string name="need_model">Stelle zuerst ein Modell und seinen API-Schlüssel ein</string>
+    <string name="no_speech">Dieses Telefon hat keine Spracherkennung</string>
+    <string name="privacy">Deine Anfrage, Screenshots und Namen der Elemente gehen an das eingestellte Modell und an niemanden sonst.</string>
+    <string name="working">Arbeitet…</string>
+    <string name="stop">Stopp</string>
+    <string name="ask">Diesen Schritt erlauben?</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
+</resources>

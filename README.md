@@ -18,7 +18,14 @@
   <img src="assets/freefall-hook-talk-small.gif" alt="Freefall in motion: you say what you want, and the Freefall companion flies to the right spot on screen and does it." width="420">
 </p>
 
-Freefall is a voice and screen agent for macOS that works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine. It streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.
+Freefall is a voice and screen agent for macOS, with Windows and Linux in preview and phone apps you can build from source, that works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine. It streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.
+
+| Platform | State | What it can do | Get it |
+|---|---|---|---|
+| macOS 14+ (Apple silicon) | released | everything below | [DMG or one line](#install) |
+| Windows, Linux | preview | dry-run, Background and Guide from the terminal | [releases](https://github.com/walidboulanouar/freefall/releases) |
+| Android 11+ | experimental, source only | taps and types for you, asks before risky steps | [Phones](#phones-experimental) |
+| iOS 17+ | experimental, source only | Guide on a screenshot (iOS lets no app control another) | [Phones](#phones-experimental) |
 
 ## Install
 
@@ -103,7 +110,7 @@ flowchart LR
 - **Continuous screen.** ScreenCaptureKit capture that only sends changed frames, downscaled and timestamped. Retina and multi-display aware. Hide any app from capture with `--exclude-app <bundle id>`.
 - **Voice in.** Live microphone or a WAV file. Partial transcripts are checked while you speak, and the agent starts as soon as the request is complete.
 - **Voice that stays on your Mac.** `--stt whisper-local` (Settings > Voice > "Voice stays on this Mac") turns speech into text on a local Whisper server on 127.0.0.1; other hosts, redirects and proxies are refused. See [Voice that stays on your Mac](#voice-that-stays-on-your-mac).
-- **Speak your language.** `--stt-language es` (or fr, de, pt-BR, ar, hi, zh, ja, ko, ru ...) goes to speech-to-text and tells the planner how to read you; commands stay English.
+- **Speak your language.** `--stt-language es` (or fr, de, pt-BR, ar, hi, zh, ja, ko, ru ...) goes to speech-to-text and tells the planner how to read you; commands stay English. See [Languages](#languages).
 - **Instant commands, no model.** "Scroll down", "next tab", "zoom in", "press cmd+t", "click", "type hello", "open Safari", and "again" or "a little more" after a scroll run in about a millisecond with no model call and no key, through the same safety gate and mode as everything else. Anything else goes to the model. See [Command grammar](#command-grammar).
 - **Commands run as they stream.** The planner writes one command per line (`click`, `type`, `press`, `drag`, `scroll`, ...) and each line runs the moment it is complete.
 - **Fast decision model.** Bounded questions (is this speech for me, is the step done, is this action risky, is the plan stale) go to a typed decision backend: OpenAI Decisions, structured output from any provider, TypeSafe, or an offline heuristic.
@@ -179,6 +186,33 @@ freefall notes add Mail "Sign emails with 'Best, Sam'"
 freefall notes                                                         # list them
 freefall notes remove Mail                                             # or: freefall notes clear
 ```
+
+### Languages
+
+The model follows a request in any language it knows. What runs without a model (stop, yes and no, "for me?", instant commands, and the safety words that ask before sending, deleting or paying) covers 20 languages: English, Spanish, French, German, Portuguese, Russian, Italian, Turkish, Indonesian, Vietnamese, Polish, Dutch, Arabic, Hindi, Bengali, Urdu, Persian, Chinese, Japanese and Korean. `tests/test_languages.py` checks each one. The phone apps are translated into ten.
+
+### The Rust brain
+
+The brain also exists in Rust: one binary, no Python, same protocol and port, so every client works with it.
+
+```bash
+make brain-rust                                    # or: cargo run --release --manifest-path clients/Cargo.toml -p freefall-brain -- serve
+cargo run --manifest-path clients/Cargo.toml -p freefall-brain -- doctor
+```
+
+It reads the same settings and keys. Voice, Live mode, routines and MCP are only in the Python brain, which the installers ship. Differences: [clients/MONOREPO.md](clients/MONOREPO.md#the-rust-brain).
+
+## Phones (experimental)
+
+The same Rust brain runs inside the app, so nothing else has to run and only your model sees the screen. The phones use your own API key, kept in the Android Keystore or the iOS Keychain. These apps are new and have not been tried on many devices.
+
+```bash
+make android     # needs the Android SDK and NDK, Gradle, and: rustup target add aarch64-linux-android x86_64-linux-android
+make ios         # needs macOS with Xcode 16+, and: rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+```
+
+- **Android**: turn on the Freefall accessibility service, set a model and its key, and type or say a request. Dry run is the default; Drive taps and types after you agree to it. It looks at the screen only while a task runs, never reads password fields, and stops with Stop or volume down twice.
+- **iOS**: choose a screenshot and ask. Freefall answers and marks where to tap.
 
 ## Live mode (preview)
 
@@ -384,7 +418,7 @@ Measured from the end of speech to feedback, the first action and the first answ
 |---|---|---|---|
 | Open source | Yes, MIT | No | No (an old MIT snapshot exists) |
 | Models | Any: OpenAI, Anthropic, Gemini, OpenRouter, local | OpenAI only | Chosen by the vendor |
-| Platforms | macOS; Windows and Linux in preview | macOS | macOS and Windows |
+| Platforms | macOS; Windows and Linux in preview; Android and iOS from source | macOS | macOS and Windows |
 | Price | Free, you pay your model usage | ChatGPT Pro, from $100 a month | Free tier, $20 and $100 plans |
 
 Details for other products as of December 2026.
@@ -482,6 +516,8 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 ## Roadmap
 
+- Phone apps tried on real devices and published.
+- Voice, routines and MCP in the Rust brain.
 - Signed and notarized app downloads, so you do not need to build the app yourself.
 - MCP server: more tools and remote brains.
 - More providers and decision backends.
@@ -489,7 +525,7 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-Pull requests are welcome. Tests run offline with no network and no real input. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the rules that keep this safe to run on people's machines.
+Pull requests are welcome. Tests run offline with no network and no real input. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the rules that keep this safe to run on people's machines, and [clients/MONOREPO.md](clients/MONOREPO.md) for the layout. Coding agents start at [CLAUDE.md](CLAUDE.md).
 
 ```bash
 make test                     # Python tests, then Swift tests (CI runs the same on macOS)

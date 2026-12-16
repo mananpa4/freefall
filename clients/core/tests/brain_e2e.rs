@@ -1,9 +1,9 @@
-//! The client against the real Python brain with the scripted fake model
+//! The client against a real brain with the scripted fake model
 //! (`fake:demo`), over a loopback WebSocket. Fake OS backends: nothing on
 //! this machine is captured or touched.
 //!
-//! Runs when FREEFALL_PYTHON points at a Python with the brain installed
-//! (`make test-clients` sets it); skipped otherwise.
+//! FREEFALL_BRAIN names the Rust brain's binary, FREEFALL_PYTHON a Python with
+//! the brain installed (`make test-clients` sets them); skipped without either.
 
 use std::io::{BufRead, BufReader};
 use std::path::PathBuf;
@@ -48,15 +48,31 @@ fn repo() -> PathBuf {
 }
 
 fn brain() -> Option<FakeBrain> {
-    let Ok(python) = std::env::var("FREEFALL_PYTHON") else {
-        eprintln!("skipped: set FREEFALL_PYTHON to a Python with the brain installed");
-        return None;
-    };
     let root = repo();
     let data = root.join(".scratch/fake-brain");
     std::fs::create_dir_all(&data).unwrap();
-    let mut child = Command::new(python)
-        .arg(root.join("clients/scripts/fake_brain.py"))
+    let mut command = if let Ok(brain) = std::env::var("FREEFALL_BRAIN") {
+        let mut c = Command::new(brain);
+        c.args([
+            "serve",
+            "--port",
+            "0",
+            "--until-eof",
+            "--provider",
+            "fake:demo",
+            "--decider",
+            "fake",
+        ]);
+        c
+    } else if let Ok(python) = std::env::var("FREEFALL_PYTHON") {
+        let mut c = Command::new(python);
+        c.arg(root.join("clients/scripts/fake_brain.py"));
+        c
+    } else {
+        eprintln!("skipped: set FREEFALL_BRAIN or FREEFALL_PYTHON");
+        return None;
+    };
+    let mut child = command
         .arg("--data-dir")
         .arg(&data)
         .current_dir(&root)

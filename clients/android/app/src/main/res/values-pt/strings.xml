@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by clients/scripts/gen_mobile_strings.py. -->
+<resources>
+    <string name="service_about">O Freefall vê sua tela e os nomes dos controles somente enquanto trabalha em um pedido seu. Isso vai para o modelo de IA que você configurou. No modo Dirigir, ele também toca e digita por você. Pare com Parar ou apertando duas vezes o botão de diminuir volume.</string>
+    <string name="drive_about">O modo Dirigir toca e digita neste telefone por você. Ele pergunta antes de passos arriscados, como enviar, apagar ou pagar, mas pode errar. Ativar?</string>
+    <string name="turn_on">Ativar o Freefall</string>
+    <string name="request_hint">O que ele deve fazer?</string>
+    <string name="start">Começar</string>
+    <string name="speak">Falar</string>
+    <string name="mode">Modo</string>
+    <string name="mode_dry_run">Simulação: planeja, não faz nada</string>
+    <string name="mode_guide">Guia: explica e aponta</string>
+    <string name="mode_drive">Dirigir: toca e digita por você</string>
+    <string name="model">Modelo de IA e sua chave de API</string>
+    <string name="model_hint">fornecedor:modelo</string>
+    <string name="key_hint">Chave de API (criptografada neste telefone)</string>
+    <string name="save">Salvar</string>
+    <string name="saved">Salvo</string>
+    <string name="need_model">Primeiro configure um modelo e a chave de API</string>
+    <string name="no_speech">Este telefone não tem reconhecimento de voz</string>
+    <string name="privacy">Seu pedido, as capturas e os nomes dos controles vão para o modelo configurado e para mais ninguém.</string>
+    <string name="working">Trabalhando…</string>
+    <string name="stop">Parar</string>
+    <string name="ask">Permitir este passo?</string>
+    <string name="yes">Sim</string>
+    <string name="no">Não</string>
+</resources>
